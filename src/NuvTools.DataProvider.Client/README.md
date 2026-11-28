@@ -109,5 +109,5 @@ the platform keeps it.
 
 ## Targets
 
-`net8.0`, `net9.0` and `net10.0`, with **no ASP.NET Core dependency** — usable from a console app, a
+`net8.0`, `net9.0`, `net10.0` and `net11.0`, with **no ASP.NET Core dependency** — usable from a console app, a
 worker, a desktop app or a web app alike.

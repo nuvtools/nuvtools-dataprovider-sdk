@@ -5,14 +5,14 @@
 		     FrameworkReference to Microsoft.AspNetCore.App: that reference would make the package
 		     unusable from a console app, a worker or a MAUI client, and a consumer SDK is used
 		     from all three far more often than from a web app. -->
-		<TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
+		<TargetFrameworks>net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<AnalysisLevel>latest</AnalysisLevel>
 		<EnforceCodeStyleInBuild>True</EnforceCodeStyleInBuild>
 		<NeutralLanguage>en</NeutralLanguage>
 
-		<Version>10.0.1</Version>
+		<Version>11.0.0</Version>
 		<Authors>Nuv Tools</Authors>
 		<Copyright>Copyright © 2026 Nuv Tools</Copyright>
 		<Description>Consumer SDK for the Nuv Tools Data Provider marketplace. Gives a named HttpClient based at an API's address on the data plane, attaches the access token per call, and turns the platform's own refusals into typed errors — including telling a spent monthly quota apart from a per-second rate limit, which look identical on the wire and must not be retried the same way.</Description>
@@ -60,13 +60,20 @@
 	<ItemGroup>
 		<!-- The platform's own error envelope, and the reader for it. Reusing this rather than
 		     parsing the body here keeps one error shape across the platform API and the data plane. -->
-		<PackageReference Include="NuvTools.Common" Version="10.0.12" />
-		<!-- Kept at the current releases, like every other dependency in this repository. The cost
-		     is known and accepted: the same versions apply to all three target frameworks, so an
-		     application on net8.0 or net9.0 that installs this package moves onto the 10.x
-		     Microsoft.Extensions stack with it. -->
-		<PackageReference Include="Microsoft.Extensions.Http" Version="10.0.13" />
-		<PackageReference Include="Microsoft.Extensions.Http.Resilience" Version="10.11.0" />
+		<PackageReference Include="NuvTools.Common" Version="11.0.0" />
+	</ItemGroup>
+
+	<!-- One major per runtime, like the frameworks it builds for: an application on net8.0 stays on
+	     the 8.x Microsoft.Extensions stack instead of being moved onto a newer one by this package. -->
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Extensions.Http" Version="11.0.0" Condition="'$(TargetFramework)' == 'net11.0'" />
+		<PackageReference Include="Microsoft.Extensions.Http" Version="10.0.15" Condition="'$(TargetFramework)' == 'net10.0'" />
+		<PackageReference Include="Microsoft.Extensions.Http" Version="9.0.23" Condition="'$(TargetFramework)' == 'net9.0'" />
+		<PackageReference Include="Microsoft.Extensions.Http" Version="8.0.1" Condition="'$(TargetFramework)' == 'net8.0'" />
+		<PackageReference Include="Microsoft.Extensions.Http.Resilience" Version="11.0.1" Condition="'$(TargetFramework)' == 'net11.0'" />
+		<PackageReference Include="Microsoft.Extensions.Http.Resilience" Version="10.11.1" Condition="'$(TargetFramework)' == 'net10.0'" />
+		<PackageReference Include="Microsoft.Extensions.Http.Resilience" Version="9.10.0" Condition="'$(TargetFramework)' == 'net9.0'" />
+		<PackageReference Include="Microsoft.Extensions.Http.Resilience" Version="8.10.0" Condition="'$(TargetFramework)' == 'net8.0'" />
 	</ItemGroup>
 
 </Project>
