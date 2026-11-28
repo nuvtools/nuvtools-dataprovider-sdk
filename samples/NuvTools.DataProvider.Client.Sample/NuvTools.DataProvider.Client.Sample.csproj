@@ -14,7 +14,7 @@
 	<ItemGroup>
 		<!-- The package from nuget.org and not a ProjectReference, on purpose: the sample is what
 		     somebody outside this repository writes, so it installs what they install. -->
-		<PackageReference Include="NuvTools.DataProvider.Client" Version="10.0.1" />
+		<PackageReference Include="NuvTools.DataProvider.Client" Version="11.0.0" />
 		<PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="11.0.0" />
 		<PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="11.0.0" />
 		<PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="11.0.0" />
