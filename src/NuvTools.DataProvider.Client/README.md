@@ -25,7 +25,25 @@ var client = httpClientFactory.CreateClient("geography");
 var response = await client.GetAsync("v1/countries");
 ```
 
-One registration per API. Two APIs means two calls, each with its own code and its own token.
+One registration per API. Two APIs means two calls, each with its own code and its own token —
+for example the CNPJ registry next to geography:
+
+```csharp
+services.AddNuvToolsDataProvider(options =>
+{
+    options.ApiCode = "cnpj";
+    options.TokenProvider = async ct => await secrets.GetAsync("cnpj-token", ct);
+});
+
+var cnpj = httpClientFactory.CreateClient("cnpj");
+var establishment = await cnpj.GetAsync("v1/establishments/33000167000101");
+```
+
+What each API offers — its paths, parameters and responses — is in its reference on the storefront,
+`https://dataprovider.nuvtools.com/reference/{code}` (for example
+[geography](https://dataprovider.nuvtools.com/reference/geography) and
+[cnpj](https://dataprovider.nuvtools.com/reference/cnpj)). How to get a token, and what the platform
+itself answers, is in the [getting started guide](https://dataprovider.nuvtools.com/docs).
 
 **The token is a callback, not a string.** It is asked for on every call, so it can come from Key
 Vault or a secret manager and rotating it takes effect without restarting the process. Cache it
