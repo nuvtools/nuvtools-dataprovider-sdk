@@ -12,7 +12,7 @@
 		<EnforceCodeStyleInBuild>True</EnforceCodeStyleInBuild>
 		<NeutralLanguage>en</NeutralLanguage>
 
-		<Version>11.0.1</Version>
+		<Version>11.0.2</Version>
 		<Authors>Nuv Tools</Authors>
 		<Copyright>Copyright © 2026 Nuv Tools</Copyright>
 		<Description>Consumer SDK for the Nuv Tools Data Provider marketplace. Gives a named HttpClient based at an API's address on the data plane, attaches the access token per call, and turns the platform's own refusals into typed errors — including telling a spent monthly quota apart from a per-second rate limit, which look identical on the wire and must not be retried the same way.</Description>

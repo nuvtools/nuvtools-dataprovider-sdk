@@ -36,7 +36,7 @@ services.AddNuvToolsDataProvider(options =>
 });
 
 var cnpj = httpClientFactory.CreateClient("cnpj");
-var establishment = await cnpj.GetAsync("v1/establishments/33000167000101");
+var establishment = await cnpj.PostAsJsonAsync("v1/establishments/search", new { cnpj = "33000167000101" });
 ```
 
 What each API offers — its paths, parameters and responses — is in its reference on the storefront,
